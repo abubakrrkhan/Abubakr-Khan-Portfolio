@@ -1,6 +1,6 @@
 /* ===========================================================
-   EHTISHAM UL HAQ — PORTFOLIO
-   Dark cinematic editorial system
+   ABUBAKR KHAN — PORTFOLIO
+   Core Stylesheet
    =========================================================== */
 
 :root{
@@ -340,7 +340,7 @@ a:focus-visible, button:focus-visible{
   z-index: 10; /* Perfectly sandwiched between z-back (5) and z-front (15) */
 }
 
-.h-char-video, .h-char-final {
+.h-char-final {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -348,10 +348,7 @@ a:focus-visible, button:focus-visible{
   height: 100%;
   object-fit: contain;
   object-position: bottom center; 
-  opacity: 0; /* Hidden initially */
-}
-
-.h-char-final {
+  opacity: 0; /* Hidden initially until GSAP entrance */
   z-index: 3;
 }
 
@@ -431,184 +428,6 @@ a:focus-visible, button:focus-visible{
 
 
 
-/* ===========================================================
-   RESPONSIVENESS (TABLET & MOBILE)
-   =========================================================== */
-
-@media (max-width: 1024px) {
-  /* Projects: 2 columns */
-  .collage {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-  .tile--wide {
-    grid-column: span 2;
-  }
-  .tile[data-project="braintumor"] {
-    grid-column: span 1;
-  }
-}
-
-@media (max-width: 768px) {
-  /* Base Adjustments */
-  body {
-    overflow-x: hidden;
-  }
-  
-  /* Hide custom cursor on mobile since there is no hover */
-  .custom-cursor {
-    display: none !important;
-  }
-
-  /* Navigation */
-  .tabnav {
-    padding: 20px;
-  }
-  .tabnav__mark {
-    font-size: 32px;
-  }
-  .pill {
-    min-height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px 20px;
-  }
-
-  /* Hero Section */
-  .hero-letters {
-    width: 90vw;
-  }
-  .h-let {
-    /* Scale typography down even more for mobile */
-    font-size: clamp(40px, 12vw, 120px);
-  }
-  
-  .hero-year-wrap {
-    bottom: 20%;
-    right: 5%;
-  }
-
-  .hero-ui {
-    left: 5%;
-    bottom: 20%;
-  }
-
-  .hero__designation {
-    font-size: clamp(12px, 3.5vw, 16px);
-  }
-
-  .hero__menu {
-    top: auto;
-    bottom: 10%;
-    right: 5%;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 12px;
-  }
-  
-  .hero__menu-item {
-    font-size: 10px;
-    padding: 12px 24px;
-    min-height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .h-char-final {
-    object-position: center bottom;
-  }
-  .h-char-video {
-    object-position: center bottom;
-  }
-
-  /* Profile Section */
-  .profile__layout {
-    flex-direction: column;
-    padding: 100px 20px 40px;
-    gap: 40px;
-  }
-  
-  .profile__left {
-    position: relative;
-    width: 100%;
-    height: auto;
-    top: auto;
-  }
-
-  .profile__portrait-container {
-    height: 400px;
-  }
-
-  .profile__right {
-    width: 100%;
-    padding: 0;
-  }
-
-  .profile__cols {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  /* Projects Section */
-  .projects__head {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  
-  .collage {
-    grid-template-columns: 1fr;
-    grid-auto-rows: 250px;
-  }
-  
-  .tile, .tile--wide, .tile[data-project="groqtalk"], .tile[data-project="sysspy"], .tile[data-project="braintumor"] {
-    grid-column: span 1 !important;
-    grid-row: span 1 !important;
-  }
-
-  /* Mobile Tile Hover: always show info */
-  .tile__info {
-    transform: translateY(0);
-    opacity: 1;
-    background: linear-gradient(0deg, rgba(5,6,8,0.98) 30%, transparent 100%);
-  }
-  .tile:hover img {
-    transform: none; /* Disable scale on mobile to prevent weird touch states */
-  }
-  
-  /* Contact Finale */
-  .finale-container {
-    flex-direction: column;
-    gap: 60px;
-  }
-  
-  .finale-left {
-    padding-left: 0;
-    align-items: center;
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-  }
-  
-  .social-text {
-    display: none; /* Hide social text on mobile to avoid overflow */
-  }
-
-  .finale-right {
-    text-align: center;
-  }
-  
-  .finale-right h1 {
-    font-size: 15vw;
-  }
-  
-  .finale-projects {
-    flex-direction: column;
-    align-items: center;
-  }
-}
-
 /* Reduced Motion Fallback */
 @media (prefers-reduced-motion: reduce) {
   .h-let, .hero-year-wrap, .h-ui-item, .h-char-final {
@@ -625,78 +444,151 @@ a:focus-visible, button:focus-visible{
    =========================================================== */
 
 .profile{
-  background:linear-gradient(180deg, #020912 0%, #03101f 100%);
-  padding-top: 120px;
+  background: radial-gradient(circle at 20% 30%, #06152a 0%, #020912 60%, #01050a 100%);
+  padding: 90px clamp(20px, 4vw, 60px) 80px;
+  position: relative;
 }
 
 .profile__layout{
   display: grid;
-  grid-template-columns: minmax(300px, 35%) 1fr;
-  gap: clamp(40px, 6vw, 100px);
+  grid-template-columns: minmax(280px, 360px) 1fr;
+  gap: clamp(30px, 5vw, 70px);
   max-width: 1200px;
   margin: 0 auto;
-  align-items: stretch; /* Allows right column to match height of the left picture */
+  align-items: start;
 }
 
-/* Left side */
+/* Left side (Sticky Identity & Portrait) */
 .profile__left {
-  position: relative;
+  position: sticky;
+  top: 90px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-align: center;
+  z-index: 10;
 }
 
 .profile__intro {
   text-align: center;
   width: 100%;
-  margin-bottom: 20px;
-  margin-top: 60px;
+  margin-bottom: 16px;
+  margin-top: 0;
 }
 
 .profile__eyebrow {
   font-family: var(--font-body);
-  font-size: 14px;
-  letter-spacing: 0.1em;
-  color: var(--gray);
-  margin-bottom: 4px;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--crimson, #c7243c);
+  margin-bottom: 6px;
   text-transform: uppercase;
+  font-weight: 600;
 }
 
 .profile__name {
   font-family: var(--font-display);
-  font-size: clamp(28px, 4vw, 42px);
-  line-height: 1.1;
-  color: var(--gray);
+  font-size: clamp(32px, 3.8vw, 44px);
+  line-height: 1.05;
+  color: var(--white, #fff);
   text-transform: uppercase;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
 }
 
 .profile__portrait-container {
   position: relative;
   width: 100%;
-  max-width: 380px;
-  margin-top: 20px;
+  max-width: 320px;
+  min-height: 340px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.profile__glow {
+/* Neon Halo & Backlight System */
+.profile__halo-wrap {
   position: absolute;
-  top: 50%;
+  top: 45%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 160%;
-  height: 160%;
-  background: radial-gradient(circle, rgba(13, 82, 161, 0.45) 0%, transparent 60%);
-  z-index: 1;
+  width: 290px;
+  height: 290px;
   pointer-events: none;
+  z-index: 1;
+}
+
+.profile__halo-ambient {
+  position: absolute;
+  inset: -35px;
+  background: radial-gradient(circle at center, rgba(199, 36, 60, 0.55) 0%, rgba(220, 38, 38, 0.35) 40%, rgba(13, 82, 161, 0.2) 65%, transparent 78%);
+  filter: blur(28px);
+  border-radius: 50%;
+  animation: haloPulse 3.5s ease-in-out infinite alternate;
+}
+
+.profile__halo-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(220, 38, 38, 0.85);
+  box-shadow: 0 0 25px rgba(220, 38, 38, 0.75), 0 0 55px rgba(199, 36, 60, 0.45), inset 0 0 25px rgba(220, 38, 38, 0.4);
+  animation: ringRotate 25s linear infinite;
+}
+
+.profile__halo-ring::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 120, 120, 0.45);
+}
+
+.profile__halo-ring-inner {
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 0 25px rgba(13, 82, 161, 0.35);
+}
+
+.profile__halo-grid {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(199, 36, 60, 0.15) 0%, transparent 70%);
+}
+
+@keyframes haloPulse {
+  0% { transform: scale(0.95); opacity: 0.75; }
+  100% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes ringRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
 .profile__img {
   width: 100%;
+  max-width: 300px;
   height: auto;
+  max-height: 440px;
+  object-fit: contain;
+  object-position: center top;
   display: block;
   position: relative;
   z-index: 3;
-  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6));
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 25px rgba(199, 36, 60, 0.3));
+  mask-image: linear-gradient(to bottom, black 75%, rgba(0,0,0,0.5) 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 75%, rgba(0,0,0,0.5) 90%, transparent 100%);
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.profile__portrait-container:hover .profile__img {
+  transform: translateY(-4px) scale(1.02);
+  filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 35px rgba(199, 36, 60, 0.55));
 }
 
 /* Sparks Animation */
@@ -706,27 +598,29 @@ a:focus-visible, button:focus-visible{
   height: 12px;
   background: #ffaa55;
   border-radius: 50%;
-  filter: blur(2px);
+  filter: blur(1.5px);
+  box-shadow: 0 0 10px #ff7733;
   z-index: 4;
   opacity: 0;
   animation: floatUp 3s infinite ease-in;
 }
-.spark-1 { bottom: 20%; left: 20%; animation-delay: 0s; }
-.spark-2 { bottom: 10%; right: 30%; animation-delay: 1.2s; background: #ff5522; }
-.spark-3 { top: 40%; left: 10%; animation-delay: 2.5s; height: 8px; }
+.spark-1 { bottom: 25%; left: 15%; animation-delay: 0s; }
+.spark-2 { bottom: 18%; right: 20%; animation-delay: 1.1s; background: #ff4433; box-shadow: 0 0 10px #ff4433; }
+.spark-3 { top: 35%; left: 10%; animation-delay: 2.2s; height: 8px; background: #ffcc66; }
+.spark-4 { top: 25%; right: 15%; animation-delay: 1.7s; height: 6px; width: 3px; background: #ff5533; }
 
 @keyframes floatUp {
   0% { transform: translateY(0) scale(1); opacity: 0; }
-  20% { opacity: 0.8; }
-  100% { transform: translateY(-100px) scale(0.5); opacity: 0; }
+  25% { opacity: 0.9; }
+  100% { transform: translateY(-90px) scale(0.4); opacity: 0; }
 }
 
 /* Right Content */
 .profile__right {
   display: flex;
   flex-direction: column;
-  gap: 48px;
-  padding-top: 100px;
+  gap: 40px;
+  padding-top: 0px;
 }
 
 .profile__section {
@@ -1502,13 +1396,16 @@ a:focus-visible, button:focus-visible{
 /* Character Asset */
 .gallery-character {
   position: absolute;
-  bottom: -50px;
+  bottom: -20px;
   left: 50%;
   transform: translateX(-50%);
-  height: 85%;
+  height: 75%;
+  max-height: 520px;
+  width: auto;
+  object-fit: contain;
   z-index: 20; /* Stands in front of the certificates */
   pointer-events: none; /* Let clicks pass through to certificates */
-  filter: drop-shadow(0 -10px 40px rgba(0,0,0,0.9));
+  filter: drop-shadow(0 -10px 30px rgba(0,0,0,0.85));
 }
 
 /* Selected Certificate Overlay */
@@ -1913,110 +1810,634 @@ a:focus-visible, button:focus-visible{
    SCROLL REVEAL
    =========================================================== */
 
-.reveal{ opacity:0; transform:translateY(30px); transition:opacity 1.5s cubic-bezier(0.2, 0.8, 0.2, 1), transform 1.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.reveal.reveal-left { transform:translateX(-100px); }
-.reveal.reveal-right { transform:translateX(100px); }
-.reveal.reveal-top { transform:translateY(-80px); }
-.reveal.reveal-bottom { transform:translateY(100px); }
+.reveal{ 
+  opacity: 0; 
+  transform: translateY(24px); 
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); 
+  will-change: opacity, transform;
+}
+.reveal.reveal-left { transform: translateX(-35px); }
+.reveal.reveal-right { transform: translateX(35px); }
+.reveal.reveal-top { transform: translateY(-30px); }
+.reveal.reveal-bottom { transform: translateY(30px); }
 
-.reveal.is-in{ opacity:1; transform:translate(0, 0); }
+.reveal.is-in{ opacity: 1; transform: translate(0, 0); }
 
 /* ===========================================================
-   RESPONSIVE
+   DEFINITIVE RESPONSIVE SYSTEM (TABLETS & MOBILE)
    =========================================================== */
 
-@media (max-width: 900px){
-  .hero__content {
-    flex-direction: column;
-    padding-top: 60px;
+/* --- TABLETS & SMALL DESKTOPS (<= 1024px) --- */
+@media (max-width: 1024px) {
+  .hud-panels-container { grid-template-columns: 1fr; }
+  .hud-bottom-row { grid-template-columns: 1fr; }
+  .hud-stats-grid { grid-template-columns: repeat(3, 1fr); }
+  .hud-status-bar { display: none; }
+  .compute-grid { grid-template-columns: 1fr; }
+  
+  .collage {
+    grid-template-columns: repeat(2, 1fr);
   }
-  .hero__left {
-    position: relative;
-    top: auto;
-    transform: none;
-    width: 250px;
-    height: 250px;
-    margin: 0 auto;
-    justify-content: center;
+  .tile--wide {
+    grid-column: span 2;
   }
-  .hero__pill-bg {
-    width: 100%;
-    left: 0;
-    border-radius: 50%; /* Just a circle on mobile */
+  .tile[data-project="braintumor"] {
+    grid-column: span 1;
   }
-  .hero__portrait-wrap {
-    margin-right: 0;
-  }
-  .hero__right {
-    padding-left: 0;
-    margin-top: 40px;
-  }
-  .hero__title {
-    font-size: clamp(48px, 15vw, 80px);
-  }
-  .hero__menu {
-    margin-top: 30px;
-  }
-  .tabnav__pills .pill{ padding:7px 11px; font-size:10px; }
-  .profile__grid{ grid-template-columns:1fr; }
-  .profile__cols{ grid-template-columns:1fr; }
-  .collage{ grid-template-columns:repeat(2, 1fr); grid-auto-rows:170px; }
-  .tile--wide{ grid-column:span 2; }
-  .tile[data-project="braintumor"]{ grid-column:span 2; }
-  .contact{ grid-template-columns:1fr; text-align:left; }
-  .contact__right{ text-align:left; }
-  .contact__thumbs{ justify-content:flex-start; }
 
-  /* Contact Finale Responsive */
-  .finale-container {
-    flex-direction: column;
-    align-items: center;
-  }
-  .finale-left {
-    padding-left: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    width: 100%;
-  }
-  .finale-projects {
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    width: 100%;
-  }
-  .finale-project {
-    width: 100%;
-    max-width: 320px;
-  }
-  .finale-right {
-    padding-right: 0;
-    padding-top: 60px;
-    text-align: center;
-    width: 100%;
-  }
-  .finale-decor {
-    width: 100%;
-    max-width: none;
-    opacity: 0.2;
+  .profile__layout {
+    grid-template-columns: 300px 1fr;
+    gap: 30px;
   }
 }
 
-@media (max-width: 640px){
-  .screen{ padding:80px 20px 48px; }
-  .hero{ text-align:center; }
-  .hero__mark{ top: 20px; left: 20px; font-size: 24px; }
-  .hero__status, .hero__scroll{ position:static; margin-top:40px; }
-  .hero__scroll{ margin-top:10px; }
-  .tabnav{ top:12px; }
-  .tabnav__pills{ overflow-x:auto; }
+/* --- MOBILE & PHONES (<= 768px) --- */
+@media (max-width: 768px) {
+  /* Global Resets */
+  body {
+    overflow-x: hidden !important;
+  }
+  .custom-cursor {
+    display: none !important;
+  }
+
+  /* Navigation Bar */
+  .tabnav {
+    padding: 0 10px;
+    top: 10px;
+    justify-content: flex-start;
+    gap: 6px;
+    width: calc(100% - 20px);
+    margin: 0 auto;
+    left: 10px;
+    right: 10px;
+  }
+  .tabnav__mark {
+    font-size: 13px;
+    padding: 4px 8px;
+    flex-shrink: 0;
+  }
+  .tabnav__pills {
+    max-width: calc(100% - 50px);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 2px 4px;
+    gap: 4px;
+    flex-shrink: 1;
+  }
+  .tabnav__pills::-webkit-scrollbar {
+    display: none;
+  }
+  .pill {
+    min-height: 28px;
+    padding: 5px 10px;
+    font-size: 9px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* ----------------------------------------------------
+     1. HERO SECTION (1:1 with Reference Design)
+     ---------------------------------------------------- */
+  .hero-cinematic {
+    min-height: 100dvh;
+    height: 100dvh;
+    overflow: hidden;
+    position: relative;
+    width: 100vw;
+  }
+  .hero-stage {
+    min-height: 100dvh;
+    height: 100dvh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
   
-  /* Projects Mobile */
-  .collage{ grid-template-columns:1fr; grid-auto-rows:220px; }
-  .tile--wide{ grid-column:span 1; }
-  .tile[data-project="braintumor"]{ grid-column:span 1; }
+  .hero__mark {
+    position: absolute;
+    top: 22px;
+    left: 18px;
+    font-size: 26px;
+    z-index: 100;
+  }
+
+  .hero__menu {
+    position: absolute;
+    top: 20px;
+    right: 16px;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    width: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    z-index: 30;
+  }
   
-  /* Profile Mobile */
-  .profile__cols { display: flex; flex-direction: column; gap: 30px; }
+  .hero__menu-item {
+    padding: 6px 12px;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    min-height: 28px;
+    border-radius: 999px;
+    border: 1px solid var(--red);
+    color: var(--red);
+    background: rgba(5, 8, 15, 0.65);
+    backdrop-filter: blur(8px);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero__red-circle {
+    position: absolute;
+    top: 48%;
+    left: 35%;
+    transform: translate(-50%, -50%);
+    width: 85vw;
+    height: 85vw;
+    max-width: 420px;
+    max-height: 420px;
+    background: radial-gradient(circle, var(--burgundy) 0%, rgba(200,30,50,0.85) 30%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0.85;
+    z-index: 1;
+  }
+
+  .hero-letters {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 92vw;
+    display: flex;
+    justify-content: space-between;
+    z-index: 5;
+  }
+  
+  .h-let {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(38px, 12.8vw, 68px);
+    line-height: 0.8;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-shadow: 
+      -1px -1px 0px rgba(255,255,255,0.2),
+      1px 1px 0px rgba(0,0,0,0.2),
+      2px 2px 0px rgba(0,0,0,0.2),
+      3px 3px 0px rgba(0,0,0,0.2),
+      4px 4px 8px rgba(0,0,0,0.5);
+  }
+
+  .hero-characters {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -38%) scale(0.92);
+    width: 100vw;
+    height: 75vh;
+    max-height: 600px;
+    pointer-events: none;
+    z-index: 10;
+  }
+  
+  .h-char-final {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+  }
+
+  .hero-ui {
+    position: absolute;
+    bottom: 18%;
+    top: auto;
+    left: 6vw;
+    right: auto;
+    transform: none;
+    width: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: left;
+    z-index: 20;
+    gap: 0;
+  }
+  
+  .hero__designation {
+    font-family: var(--font-body);
+    font-size: clamp(10px, 2.8vw, 13px);
+    letter-spacing: 0.2em;
+    font-weight: 700;
+    color: var(--white);
+    text-transform: uppercase;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+  }
+
+  .hero-year-wrap {
+    position: absolute;
+    bottom: 15%;
+    top: auto;
+    right: 6vw;
+    left: auto;
+    transform: none;
+    font-family: var(--font-head);
+    font-size: clamp(22px, 6.5vw, 36px);
+    background: linear-gradient(to right, var(--white), var(--red));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    z-index: 20;
+    letter-spacing: 0.02em;
+  }
+
+  /* ----------------------------------------------------
+     2. PROFILE SECTION (Clean Stacked Layout)
+     ---------------------------------------------------- */
+  .profile {
+    padding: 60px 16px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .profile__layout {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 32px !important;
+    align-items: center !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  .profile__left {
+    position: relative !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: 320px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  .profile__intro {
+    width: 100%;
+    text-align: center;
+    margin: 0 0 12px;
+  }
+
+  .profile__eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-align: center;
+  }
+
+  .profile__name {
+    font-size: clamp(30px, 8vw, 40px);
+    text-align: center;
+  }
+
+  .profile__portrait-container {
+    width: 240px;
+    height: 280px;
+    min-height: 280px;
+    max-width: 240px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .profile__halo-wrap {
+    width: 220px;
+    height: 220px;
+  }
+
+  .profile__img {
+    max-width: 200px;
+    max-height: 290px;
+    object-fit: contain;
+  }
+
+  .profile__right {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 28px !important;
+  }
+
+  .profile__section {
+    width: 100%;
+  }
+
+  .profile__heading {
+    font-size: clamp(24px, 6vw, 32px);
+    margin-bottom: 12px;
+  }
+
+  .profile__bio {
+    font-size: 13px;
+    line-height: 1.6;
+    max-width: 100%;
+  }
+
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .skill-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .profile__cols {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 24px !important;
+    width: 100% !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  .timeline-item {
+    padding-left: 18px;
+  }
+
+  /* ----------------------------------------------------
+     3. HUD SKILL MATRIX
+     ---------------------------------------------------- */
+  .hud-container {
+    padding: 0 16px;
+  }
+
+  .hud-panels-container {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+    width: 100% !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  .hud-panel {
+    padding: 16px !important;
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  .hud-bottom-row {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+    width: 100% !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  .hud-stats-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  .hud-stat-card:last-child {
+    grid-column: span 2;
+  }
+
+  .compute-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .hud-status-bar {
+    display: none !important;
+  }
+
+  /* ----------------------------------------------------
+     4. ARCHIVE 3D GALLERY
+     ---------------------------------------------------- */
+  .archive {
+    padding: 60px 16px 30px;
+    min-height: auto;
+    overflow: hidden;
+  }
+
+  .archive__head {
+    text-align: center;
+    margin-bottom: 12px;
+    padding: 0;
+  }
+
+  .archive-gallery-container {
+    height: 420px;
+    perspective: 650px;
+    width: 100%;
+    margin-top: 10px;
+    position: relative;
+  }
+
+  .cert-frame {
+    width: clamp(180px, 52vw, 230px);
+    --transZ: 340px;
+    --transY: -45px;
+  }
+
+  .gallery-character {
+    height: 52%;
+    max-height: 240px;
+    bottom: -8px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 -6px 20px rgba(0,0,0,0.9));
+    opacity: 1;
+    pointer-events: none;
+    z-index: 25;
+  }
+
+  /* ----------------------------------------------------
+     5. PROJECTS SECTION
+     ---------------------------------------------------- */
+  .projects {
+    padding: 60px 16px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .projects__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .collage {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+    width: 100% !important;
+    grid-template-columns: 1fr !important;
+    grid-auto-rows: auto !important;
+  }
+
+  .tile {
+    width: 100% !important;
+    min-height: 220px !important;
+    aspect-ratio: 16/10;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+    grid-column: span 1 !important;
+    grid-row: span 1 !important;
+  }
+
+  .tile__info {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+    background: linear-gradient(0deg, rgba(5,6,8,0.98) 40%, transparent 100%) !important;
+    padding: 16px !important;
+  }
+
+  .tile:hover img {
+    transform: none !important;
+  }
+
+  /* ----------------------------------------------------
+     6. CONTACT FINALE
+     ---------------------------------------------------- */
+  .contact-finale {
+    padding: 60px 16px 40px;
+    min-height: auto;
+    overflow: hidden;
+  }
+
+  .finale-container {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 36px !important;
+    width: 100% !important;
+  }
+
+  .finale-left {
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    width: 100% !important;
+  }
+
+  .finale-portrait-wrapper {
+    width: 190px !important;
+    height: 190px !important;
+    margin: 0 auto 16px !important;
+    position: relative;
+  }
+
+  .social-text {
+    display: none !important;
+  }
+
+  .social-icon {
+    width: 42px !important;
+    height: 42px !important;
+    font-size: 13px !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.6) !important;
+  }
+
+  .finale-projects {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 320px !important;
+  }
+
+  .finale-project {
+    width: 100% !important;
+    max-width: 320px !important;
+  }
+
+  .finale-right {
+    padding: 0 !important;
+    text-align: center !important;
+    width: 100% !important;
+  }
+
+  .finale-right h1 {
+    font-size: clamp(48px, 14vw, 90px) !important;
+    line-height: 0.9 !important;
+  }
+
+  .finale-decor {
+    width: 100% !important;
+    max-width: 240px !important;
+    opacity: 0.15 !important;
+  }
+
+  /* ----------------------------------------------------
+     7. SCROLL REVEAL (Reset horizontal transforms on mobile)
+     ---------------------------------------------------- */
+  .reveal.reveal-left,
+  .reveal.reveal-right {
+    transform: translateY(20px) !important;
+  }
+}
+
+/* --- SMALL PHONES (<= 480px) --- */
+@media (max-width: 480px) {
+  .profile__portrait-container {
+    width: 220px;
+    height: 250px;
+    max-width: 220px;
+    min-height: 250px;
+  }
+  .profile__halo-wrap {
+    width: 190px;
+    height: 190px;
+  }
+  .profile__img {
+    max-width: 180px;
+    max-height: 260px;
+  }
+  .archive-gallery-container {
+    height: 380px;
+    perspective: 550px;
+  }
+  .cert-frame {
+    width: 170px;
+    padding: 6px;
+    --transZ: 280px;
+    --transY: -35px;
+  }
+  .gallery-character {
+    height: 48%;
+    max-height: 210px;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
 }
